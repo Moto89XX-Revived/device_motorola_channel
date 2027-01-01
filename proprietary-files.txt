@@ -34,6 +34,7 @@ vendor/lib/rfsa/adsp/tas2560_TI_0.bin
 vendor/lib/rfsa/adsp/tas2560_TI_1.bin
 
 # Camera
+vendor/lib/android.frameworks.displayservice@1.0.so
 vendor/lib/hw/camera.msm8953.so;DISABLE_CHECKELF
 vendor/lib/lib_motsensorlistener.so
 vendor/lib/libactuator_dw9763.so
@@ -137,8 +138,8 @@ vendor/lib/libmmcamera_facedetection_lib.so
 vendor/lib/libmmcamera_faceproc.so;DISABLE_CHECKELF
 vendor/lib/libmmcamera_faceproc2.so
 vendor/lib/libmmcamera_hdr_gb_lib.so;DISABLE_CHECKELF
-vendor/lib/libmmcamera_imglib.so
-vendor/lib/libmmcamera_imglib_faceproc_adspstub.so
+vendor/lib/libmmcamera_imglib.so;DISABLE_CHECKELF
+vendor/lib/libmmcamera_imglib_faceproc_adspstub.so;DISABLE_CHECKELF
 vendor/lib/libmmcamera_interface.so;DISABLE_CHECKELF
 vendor/lib/libmmcamera_isp_abf40.so
 vendor/lib/libmmcamera_isp_bcc40.so
@@ -197,7 +198,6 @@ vendor/lib/libmmcamera_tuning_lookup.so
 vendor/lib/libmmcamera_vstab_module.so;DISABLE_CHECKELF
 
 # Offmode charging
-vendor/bin/charge_only_mode
 
 # Display Calibrations
 vendor/etc/qdcm_calib_data_mipi_mot_vid_djn_hd_568.xml|52c188b6ca0e407c68219f2e6ed9edfbb2c3e204
@@ -214,13 +214,47 @@ vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-fpcservice
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc:vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service-channel.rc
 vendor/lib/com.fingerprints.extension@1.0.so
 
-# MotCamera2
-product/priv-app/MotCamera2/MotCamera2.apk|83ea3cb2562535776bd42cb8272ef9ae72593ab8
-
 # Sensors - chef_retail-user 10 QPTS30.61-18-16-19 da2f0-da2f0 release-keys
-vendor/lib/sensors.ssc.so;DISABLE_CHECKELF|58f8098546199c6c43a38f09f42da6ec254a5c58|730c6fe5f6112f1f6a5519d9b34ffd825b094a3c
-vendor/lib64/sensors.ssc.so;DISABLE_CHECKELF|b3386328c3058869e5badcfc4bf5aa4af3adeed9|b96ebfed68d59b85523258f4212822d80ed5787a
+vendor/lib/sensors.ssc.so;MAKE_COPY_RULE_ONLY|58f8098546199c6c43a38f09f42da6ec254a5c58|730c6fe5f6112f1f6a5519d9b34ffd825b094a3c
 
 # Vibrator firmware
 vendor/firmware/aw8624_haptic.bin
 vendor/firmware/aw8624_rtp.bin
+
+# ADSP - from sdm632-common
+vendor/lib/libadsprpc.so;MAKE_COPY_RULE_ONLY
+
+# DRM - Qualcomm Trusted Execution Enviornment - from sdm632-common
+vendor/bin/hw/vendor.qti.hardware.qteeconnector@1.0-service
+vendor/etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc
+vendor/lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so
+vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
+
+# DRM - from sdm632-common
+vendor/bin/qseecomd
+vendor/lib/libcppf.so
+
+# Gatekeeper - from sdm632-common
+vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti
+vendor/etc/init/android.hardware.gatekeeper@1.0-service-qti.rc
+vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so;DISABLE_CHECKELF
+
+# Keymaster - from sdm632-common
+vendor/bin/hw/android.hardware.keymaster@4.0-service-qti
+vendor/etc/init/android.hardware.keymaster@4.0-service-qti.rc
+vendor/lib64/libkeymasterdeviceutils.so;DISABLE_CHECKELF
+vendor/lib64/libkeymasterprovision.so;DISABLE_CHECKELF
+vendor/lib64/libkeymasterutils.so;DISABLE_CHECKELF
+vendor/lib64/libqtikeymaster4.so;DISABLE_CHECKELF
+
+# Radio - from sdm632-common
+vendor/bin/rmt_storage
+
+# Sensors - from sdm632-common
+vendor/bin/sensors.qti
+vendor/lib/libsensor_reg.so;MAKE_COPY_RULE_ONLY
+vendor/lib/sensor_calibrate.so;MAKE_COPY_RULE_ONLY
+vendor/lib/sensors.rp.so;MAKE_COPY_RULE_ONLY
+
+# Time services - from sdm632-common
+vendor/lib/libtime_genoff.so;MAKE_COPY_RULE_ONLY

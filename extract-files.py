@@ -27,26 +27,31 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/motorola/channel',
-    'device/motorola/sdm632-common',
-    "hardware/qcom-caf/msm8996",
+    'device/motorola/msm8953-common',
+    'hardware/motorola',
+    "hardware/qcom-caf/msm8953",
     "hardware/qcom-caf/wlan",
-    'vendor/motorola/sdm632-common',
+    'vendor/motorola/msm8953-common',
+    "vendor/qcom/opensource/commonsys/display",
     "vendor/qcom/opensource/dataservices",
+    "vendor/qcom/opensource/display",
 ]
 
 lib_fixups: lib_fixups_user_type = {
     libs_proto_3_9_1: lib_fixup_vendorcompat,
     (
+        'libadsprpc',
         'libc2dcolorconvert',
+        'libkeymasterprovision',
     ): lib_fixup_remove,
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/bin/charge_only_mode': blob_fixup()
-        .add_needed('libmemset_shim.so'),
     'vendor/lib/hw/audio.primary.msm8953-moto.so': blob_fixup()
         .replace_needed('libtinyalsa.so', 'libtinyalsa-moto.so'),
-    ('vendor/lib/sensors.ssc.so', 'vendor/lib64/sensors.ssc.so'): blob_fixup()
+    'vendor/lib/sensors.ssc.so': blob_fixup()
+        .replace_needed('libutils.so', 'libutils-v32.so'),
+    ('vendor/lib/sensors.rp.so', 'vendor/lib64/sensors.rp.so'): blob_fixup()
         .replace_needed('libutils.so', 'libutils-v32.so'),
     'vendor/lib/soundfx/libmmieffectswrapper.so': blob_fixup()
         .replace_needed('libtinyalsa.so', 'libtinyalsa-moto.so'),
@@ -68,5 +73,5 @@ module = ExtractUtilsModule(
 )
 
 if __name__ == '__main__':
-    utils = ExtractUtils.device_with_common(module, 'sdm632-common', module.vendor)
+    utils = ExtractUtils.device_with_common(module, 'msm8953-common', module.vendor)
     utils.run()
