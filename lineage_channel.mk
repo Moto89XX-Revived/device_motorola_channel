@@ -14,6 +14,6 @@ PRODUCT_MODEL := moto g(7) play
 PRODUCT_NAME := lineage_channel
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="channel_retail-user 10 QPYS30.85-23-8-2 c00f57 release-keys"
+    BuildDesc="channel_retail-user 10 QPYS30.85-23-8-2 c00f57 release-keys" \
     BuildFingerprint=motorola/channel_retail/channel:10/QPYS30.85-23-8-2/c00f57:user/release-keys \
     DeviceName=channel
